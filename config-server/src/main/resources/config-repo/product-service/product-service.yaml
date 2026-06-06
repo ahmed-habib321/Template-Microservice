@@ -1,0 +1,4 @@
+# config-repo/product-service/product-service.yaml
+
+server:
+  port: 0

@@ -1,0 +1,16 @@
+# config-repo/api-gateway/api-gateway.yaml
+spring:
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          trusted-proxies: ".*"
+
+
+springdoc:
+  swagger-ui:
+#    path: /swagger-ui.html
+    urls:
+      - name: Product Service
+        url: /aggregate/product-service/v3/api-docs
