@@ -1,0 +1,38 @@
+services:
+
+  question-db:
+    image: postgres
+    container_name: question-db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: question_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_question_data:/var/lib/postgresql
+    networks:
+      - Microservice-demo-Enhanced
+
+  quiz-db:
+    image: postgres
+    container_name: quiz-db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: quiz_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_quiz_data:/var/lib/postgresql
+    networks:
+      - Microservice-demo-Enhanced
+
+
+volumes:
+  postgres_question_data:
+  postgres_quiz_data:
+
+networks:
+  Microservice-demo-Enhanced:
+    driver: bridge
